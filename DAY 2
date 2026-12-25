@@ -1,0 +1,46 @@
+CREATE DATABASE college;
+USE college;
+DROP TABLE IF EXISTS student;
+CREATE TABLE student ( 
+    rollno INT PRIMARY KEY, 
+    name VARCHAR (50) , 
+    marks INT NOT NULL, 
+    grade VARCHAR (1) ,
+    city VARCHAR (20)
+);
+INSERT INTO student
+(rollno, name, marks, grade, city)
+VALUES
+(101, "Tony", 98, "A", "Avengers tower"),
+(102, "Peter", 93, "A", "New York"),
+(103, "Natasha", 85, "B", "Budapest"),
+(104, "Thor", 12, "F", "Asguard"),
+(105, "Banner", 96, "A", "New York"),
+(106, "Dr. Strange", 85, "B", "KamarTaj");
+
+SELECT * FROM student;
+SELECT DISTINCT city FROM student;
+SELECT * FROM student WHERE marks > 80;
+SELECT * FROM student WHERE city = "New York";
+SELECT * FROM student WHERE marks+10 > 100;
+SELECT * FROM student WHERE marks > 80 AND city = "New York";
+SELECT * FROM student WHERE marks > 80 OR city = "New York";
+SELECT * FROM student WHERE marks BETWEEN 80 AND 90;
+SELECT * FROM student WHERE city IN ("Budapest","Avengers Tower");
+SELECT * FROM student WHERE city NOT IN ("Budapest","Avengers Tower");
+SELECT * FROM student LIMIT 3;
+SELECT * FROM student ORDER BY marks ASC;
+SELECT * FROM student ORDER BY marks DESC LIMIT 3;
+SELECT MAX(marks) FROM student;
+SELECT MIN(marks) FROM student;
+SELECT AVG(marks) FROM student;
+SELECT COUNT(name) FROM student;
+SELECT grade, COUNT(rollno) FROM student GROUP BY grade ORDER BY grade;
+SELECT city, COUNT(name) FROM student GROUP BY city HAVING max(marks)>90;
+
+UPDATE student SET grade = "O" WHERE grade = "A";
+UPDATE student SET marks = marks + 1;
+SELECT * FROM student;
+
+DELETE FROM student WHERE marks < 33;
+SELECT * FROM student;
